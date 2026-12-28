@@ -1,4 +1,4 @@
-import { attachmentsTarget } from './redmine_attachments.mjs';
+import { editorAttachmentsTarget } from './redmine_attachments.mjs';
 
 export const IMAGE_TYPES = ['image/avif', 'image/bmp', 'image/gif', 'image/jpeg', 'image/png', 'image/tiff', 'image/webp'];
 const MARKER_GROUP = 'redmineFileUpload';
@@ -19,7 +19,7 @@ export function clipboardAction({ files, html }) {
 }
 
 function hasAttachmentsForm(editor) {
-  return Boolean(attachmentsTarget(editor.sourceElement));
+  return Boolean(editorAttachmentsTarget(editor));
 }
 
 export function textInsertionPosition(editor, writer, position, element) {

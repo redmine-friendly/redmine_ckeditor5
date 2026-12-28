@@ -134,10 +134,9 @@ async function login(page, user) {
 }
 
 async function notesEditable(page) {
-  await page.waitForFunction(() => Array.from(document.querySelectorAll('.ck-editor__editable'))
-    .some(el => el.ckeditorInstance && el.ckeditorInstance.sourceElement && el.ckeditorInstance.sourceElement.id === 'issue_notes'), null, { timeout: 15000 });
-  const handle = await page.evaluateHandle(() => Array.from(document.querySelectorAll('.ck-editor__editable'))
-    .find(el => el.ckeditorInstance.sourceElement.id === 'issue_notes'));
+  // The editable is inside a shadow root, so document.querySelector cannot see it.
+  await page.waitForFunction(() => window.RedmineCKEditor?.editorFor('issue_notes'), null, { timeout: 15000 });
+  const handle = await page.evaluateHandle(() => window.RedmineCKEditor.editorFor('issue_notes').ui.getEditableElement());
   return handle.asElement();
 }
 
@@ -284,8 +283,8 @@ const PDF_TEXT = '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<
     const el = await notesEditable(page);
     await expandNotes(page);
     await page.waitForFunction(() => {
-      const e = Array.from(document.querySelectorAll('.ck-editor__editable')).find(x => x.ckeditorInstance.sourceElement.id === 'issue_notes');
-      return e && /<blockquote/.test(e.ckeditorInstance.getData());
+      const editor = window.RedmineCKEditor?.editorFor('issue_notes');
+      return editor && /<blockquote/.test(editor.getData());
     }, null, { timeout: 10000 });
     const data = await editorData(el);
     assert(data.includes('#' + tgt) && data.includes('@' + TARGET), 'quote lacks mentions: ' + data);
