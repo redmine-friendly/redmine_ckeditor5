@@ -111,3 +111,10 @@ test('puts the toolbar below the text and keeps it hidden with the host', async 
   await page.evaluate(() => { document.querySelector('.redmine-ckeditor-host').hidden = true; });
   assert.equal(await page.locator('.ck-toolbar').first().isVisible(), false);
 });
+
+test('a hidden editor does not stretch a flexible page column', async () => {
+  const items = ['bold', 'italic', 'underline', 'strikethrough', 'numberedList', 'bulletedList', 'blockQuote', 'link', 'insertTable', 'undo', 'redo', 'fontColor', 'fontBackgroundColor'];
+  await create(`<div style="display:flex;width:300px"><div id="column" style="flex:1"><div style="height:0;overflow:hidden;visibility:hidden">${TEXTAREA}</div></div></div>`, { toolbar: { items } });
+  await page.waitForTimeout(100);
+  assert.equal((await page.locator('#column').boundingBox()).width, 300);
+});

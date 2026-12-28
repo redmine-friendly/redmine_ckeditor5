@@ -6,9 +6,12 @@
   text-align: start;
 }
 
+/* The toolbar of a hidden editor is not grouped yet, so its full width must
+ * not stretch the page. */
 .redmine-ckeditor-host {
   display: block;
   max-width: 100%;
+  contain: inline-size;
 }
 
 :host([hidden]),

@@ -9,6 +9,7 @@
 - Document uploads and the `data-redmine-attachments` lookup use the original
   Redmine textarea, because the editor source is now inside a shadow root.
 - Added Chromium tests for mentions, document uploads, and the bottom toolbar.
+- The toolbar of a hidden or narrow editor no longer stretches the page.
 
 ### Upgrade notes
 
