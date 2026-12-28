@@ -282,6 +282,16 @@ from the Redmine root with:
 RAILS_ENV=test bundle exec rails test plugins/redmine_ckeditor/test
 ```
 
+## Development and releases
+
+- Every change goes from its own branch through a pull request into `dev` and adds a changelog entry.
+- Merging `dev` into `main` publishes a release: GitHub Actions creates the `vX.Y.Z` tag and a GitHub Release with a ZIP.
+
+1. The changelog describes everything and the tests pass.
+2. On `dev`: `script/release.sh prepare X.Y.Z` (try it with `--dry-run`). It sets the version, dates the changelog and opens the pull request to `main`.
+3. Merge it with **Create a merge commit** (not squash). The "Release is ready" check must be green.
+4. If publishing fails, run the "Publish release" job again in GitHub Actions.
+
 ## License
 
 The redmine_ckeditor integration code is available under the [MIT License](LICENSE).
