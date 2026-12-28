@@ -1,5 +1,46 @@
 # Changelog
 
+## 2.1.0-fork.1 — Unreleased
+
+### Changed
+
+- Merged upstream 2.1.0 (editor in shadow roots, ES2023 build) and updated
+  CKEditor 5 to [49.3.2](https://github.com/ckeditor/ckeditor5/releases/tag/v49.3.2).
+- Document uploads and the `data-redmine-attachments` lookup use the original
+  Redmine textarea, because the editor source is now inside a shadow root.
+- Added Chromium tests for mentions, document uploads, and the bottom toolbar.
+- The toolbar of a hidden or narrow editor no longer stretches the page.
+
+### Upgrade notes
+
+- `editor.sourceElement` is no longer the Redmine textarea. Other plugins must
+  use `RedmineCKEditor.editorFor(id)` or `editor._redmineTextarea`.
+- Page stylesheets no longer reach `.ck-content` or `.redmine-ckeditor-wrapper`
+  inside the editor. CSS custom properties are still inherited.
+- CKEditor 49 has a refreshed default theme.
+
+## 2.1.0 — 2026-10-20
+
+### Changed
+
+- Updated CKEditor 5 from 48.5.2 to
+  [49.0.0](https://ckeditor.com/docs/ckeditor5/latest/updating/guides/update-to-49.html),
+  rebuilt the committed assets, and moved the build target to ES2023 with
+  native CSS nesting support.
+- Mounted editors in open shadow roots to isolate editing content and toolbar
+  styles from Redmine's form and theme rules. Floating UI uses a dedicated,
+  styled shadow root at the end of the body to avoid clipped balloons/dialogs.
+  Both roots share constructed stylesheets and receive configured UI colors.
+- Kept the backing textarea in Redmine's form and connected it explicitly to
+  synchronization, preview, upload adapters, and AJAX editor replacement.
+  Destroying an editor flushes pending edits and removes both shadow hosts.
+- Added Chromium integration tests to CI for style isolation, actual typing,
+  FormData, focus, floating dialogs, native attachment fields, preview, and
+  editor lifecycle.
+- Reviewed the v49 theme, overlay, and Watchdog changes. The integration uses
+  neither Watchdog nor the affected AI APIs. Theme customizations now belong
+  in the bundled stylesheet or on both shadow hosts, rather than on `:root`.
+
 ## 2.0.1 — 2026-10-03
 
 ### Changed

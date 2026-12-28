@@ -44,19 +44,21 @@ function fakeEditor({ result, error, status = 'idle', config = {}, form = true, 
     createPositionAt: element => position(`in:${element.name}`)
   };
   const check = (rule, at) => (typeof rule === 'function' ? rule(key(at)) : rule !== false);
+  const textarea = {
+    closest: selector => {
+      if (selector === '[data-redmine-attachments]') return host || null;
+      return form ? { querySelector: () => ({}) } : null;
+    }
+  };
   const editor = {
     state: 'ready',
     isReadOnly: readOnly,
     on: (name, callback) => listeners.set(name, callback),
     fire: name => listeners.get(name)?.(),
     conversion: { for: () => ({ markerToElement: () => {} }) },
-    config: { get: key => ({ 'redmineUpload.fileUploadUrl': '/u?kind=file', ...config })[key] },
-    sourceElement: {
-      closest: selector => {
-        if (selector === '[data-redmine-attachments]') return host || null;
-        return form ? { querySelector: () => ({}) } : null;
-      }
-    },
+    config: { get: key => ({ 'redmineUpload.fileUploadUrl': '/u?kind=file', 'redmineUpload.sourceElement': textarea, ...config })[key] },
+    // The real source element is inside a shadow root and never finds the form.
+    sourceElement: { closest: () => null },
     editing: { view: { document: { on: (name, callback) => listeners.set(`view:${name}`, callback) } }, mapper: { toModelRange: () => ({ start: 'DROP' }) } },
     commands: {
       get: name => (name === 'uploadImage' ? {

@@ -58,9 +58,26 @@ import {
 import { ClassicEditor } from 'ckeditor5';
 import { RedmineMentions, buildMentionFeeds } from './redmine_mentions.mjs';
 import { RedmineFileUpload } from './redmine_file_upload.mjs';
-import { attachmentsTarget } from './redmine_attachments.mjs';
+import { editorAttachmentsTarget } from './redmine_attachments.mjs';
 import 'ckeditor5/ckeditor5.css';
 import csTranslations from 'ckeditor5/translations/cs.js';
+import editorStyles from 'ckeditor5/ckeditor5.css?inline';
+import redmineStyles from '../assets/stylesheets/editor.css?inline';
+
+let shadowStyles;
+
+function createShadowRoot(host) {
+  if (!shadowStyles) {
+    shadowStyles = [editorStyles, redmineStyles].map(css => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(css);
+      return sheet;
+    });
+  }
+  const root = host.attachShadow({ mode: 'open' });
+  root.adoptedStyleSheets = shadowStyles;
+  return root;
+}
 
 class RedmineUploadAdapter {
   constructor(loader, editor, kind = 'image') {
@@ -73,7 +90,7 @@ class RedmineUploadAdapter {
   async upload() {
     const file = await this.loader.file;
     const uploadUrl = this.editor.config.get(this.kind === 'file' ? 'redmineUpload.fileUploadUrl' : 'redmineUpload.uploadUrl');
-    const form = attachmentsTarget(this.editor.sourceElement);
+    const form = editorAttachmentsTarget(this.editor);
 
     if (!uploadUrl || !form) {
       throw new Error('Uploads are not available in this form.');
@@ -150,6 +167,7 @@ function RedmineFileUploadButton(editor) {
 
 window.RedmineCKEditor5 = {
   ClassicEditor,
+  createShadowRoot,
   RedmineUpload,
   buildMentionFeeds,
   extraPlugins: [RedmineMentions, RedmineFileUpload, RedmineFileUploadButton],
