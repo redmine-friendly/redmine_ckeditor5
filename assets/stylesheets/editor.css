@@ -87,13 +87,13 @@
   border-top-width: 0;
   border-bottom-width: 1px;
   border-bottom-style: solid;
-  border-radius: 0 0 var(--ck-border-radius) var(--ck-border-radius);
+  border-radius: 0 0 var(--ck-editor-outer-radius) var(--ck-editor-outer-radius);
 }
 
 .redmine-ckeditor-wrapper.redmine-ckeditor-toolbar-bottom .ck-editor__top .ck-sticky-panel .ck-toolbar {
-  border-radius: 0 0 var(--ck-border-radius) var(--ck-border-radius);
+  border-radius: 0 0 var(--ck-editor-outer-radius) var(--ck-editor-outer-radius);
 }
 
 .redmine-ckeditor-wrapper.redmine-ckeditor-toolbar-bottom .ck-editor__main > .ck-editor__editable {
-  border-radius: var(--ck-border-radius) var(--ck-border-radius) 0 0;
+  border-radius: var(--ck-editor-outer-radius) var(--ck-editor-outer-radius) 0 0;
 }

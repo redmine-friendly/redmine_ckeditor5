@@ -101,6 +101,13 @@ test('puts the toolbar below the text and keeps it hidden with the host', async 
   const editable = await page.locator('.ck-editor__editable').boundingBox();
   assert.ok(toolbar.y >= editable.y + editable.height - 1, 'toolbar is not below the text');
   assert.equal(await page.getByRole('button', { name: 'Tu\u010dn\u00e9', exact: true }).count(), 1);
+  const radii = await page.evaluate(() => {
+    const root = document.querySelector('.redmine-ckeditor-host').shadowRoot;
+    const style = selector => getComputedStyle(root.querySelector(selector));
+    return [style('.ck-editor__editable').borderTopLeftRadius, style('.ck-sticky-panel__content').borderBottomLeftRadius];
+  });
+  assert.notEqual(radii[0], '0px', 'theme radius token is missing');
+  assert.equal(radii[1], radii[0]);
   await page.evaluate(() => { document.querySelector('.redmine-ckeditor-host').hidden = true; });
   assert.equal(await page.locator('.ck-toolbar').first().isVisible(), false);
 });
